@@ -50,17 +50,24 @@ function naBity(liczba) {
     if (liczba === 0) {
         return "0";
     }
-    return liczba.toString(2);
-}
+    let wynik = "";
+    let n= Match.abs(liczba);
 
+    while (n > 0) {
+        wynik = (n % 2) + wynik;
+        n = Math.floor(n / 2);
+}
+return liczba < 0 ? "-" + wynik : wynik;
 function przelicz() {
-    let liczba = Number(document.getElementById("liczba").value);
-    let wynik = naBity(liczba);
+    const pole = document.getElementById("liczbaInput").value;
+    const wynikE1 = document.getElementById("wynik");
 
-    document.getElementById("wynik").textContent =
-        '"' + wynik + '"';
+    if (pole === "") {
+      wynikE1.textContent = "Wpisz liczbę";
+      return;
 }
-      
+      const liczba = parseInt(pole, 10);
+      wynikE1.textContent = "Wynik binarny: $(naBity(liczba))" ;
     }
 
     // POZIOM 0.
