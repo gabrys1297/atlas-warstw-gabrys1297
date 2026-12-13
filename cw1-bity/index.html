@@ -46,20 +46,63 @@
     // POZIOM 0.
     // Zwróć tekst z samych znaków 0 i 1, bez przedrostka.
     // Przykład: naBity(13) ma zwrócić "1101". Liczba 0 ma zwrócić "0".
-        function naBity(liczba) 
-            if (liczba === 0) {
-                return "0";
-            } {
-      return liczba.toString(2);
-        }
-       function przelicz() {
-            let liczba = Number(document.getElementById("liczba").value);
 
-            if (document.getElementById("liczba").value === "") {
-                document.getElementById("wynik").textContent =
-                    "Wpisz liczbę!";
-                return;
-            }
+// Zamiana liczby dziesiętnej na binarną
+function naBity(liczba) {
+    if (liczba === 0) {
+        return "0";
+    }
+
+    return liczba.toString(2);
+}
+
+// Obsługa formularza
+document.getElementById("formularz").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const tekst = document.getElementById("liczba").value;
+
+    if (!/^[0-9]+$/.test(tekst)) {
+        document.getElementById("pojedynczy").textContent = "Wpisz poprawną liczbę!";
+        return;
+    }
+
+    const liczba = Number(tekst);
+
+    if (!Number.isSafeInteger(liczba)) {
+        document.getElementById("pojedynczy").textContent = "Liczba jest za duża!";
+        return;
+    }
+
+    const wynik = naBity(liczba);
+
+    document.getElementById("pojedynczy").textContent =
+        liczba + " = \"" + wynik + "\"";
+});
+
+// Sprawdzanie przykładów
+document.getElementById("sprawdz").addEventListener("click", function() {
+    const przyklady = [0, 1, 2, 5, 8, 10, 13, 15, 16, 20];
+
+    const klucz = document.getElementById("klucz");
+    const wyniki = document.getElementById("wyniki");
+
+    klucz.innerHTML = "";
+    wyniki.innerHTML = "";
+
+    przyklady.forEach(function(liczba) {
+        const wynik = naBity(liczba);
+
+        klucz.innerHTML +=
+            "<p>" + liczba + " = \"" + wynik + "\"</p>";
+
+        wyniki.innerHTML +=
+            "<p>" + (liczba.toString(2) === wynik
+                ? "✓ " + liczba + " – poprawnie"
+                : "✗ " + liczba + " – błąd") + "</p>";
+    });
+});
+
 
     // POZIOM 0.
     // Zwróć tekst z wielkich znaków 0-9 i A-F, bez przedrostka.
