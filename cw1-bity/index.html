@@ -107,9 +107,63 @@ document.getElementById("sprawdz").addEventListener("click", function() {
     // POZIOM 0.
     // Zwróć tekst z wielkich znaków 0-9 i A-F, bez przedrostka.
     // Przykład: naHex(13) ma zwrócić "D", naHex(255) ma zwrócić "FF".
-    function naHex(liczba) {
-      return "";
+
+// Zamiana liczby dziesiętnej na szesnastkową
+function naHex(liczba) {
+    if (liczba === 0) {
+        return "0";
     }
+
+    return liczba.toString(16).toUpperCase();
+}
+
+// Obsługa formularza
+document.getElementById("formularz").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const tekst = document.getElementById("liczba").value;
+
+    if (!/^[0-9]+$/.test(tekst)) {
+        document.getElementById("pojedynczy").textContent = "Wpisz poprawną liczbę!";
+        return;
+    }
+
+    const liczba = Number(tekst);
+
+    if (!Number.isSafeInteger(liczba)) {
+        document.getElementById("pojedynczy").textContent = "Liczba jest za duża!";
+        return;
+    }
+
+    const wynik = naHex(liczba);
+
+    document.getElementById("pojedynczy").textContent =
+        liczba + " = \"" + wynik + "\"";
+});
+
+// Sprawdzanie przykładów
+document.getElementById("sprawdz").addEventListener("click", function() {
+    const przyklady = [0, 1, 2, 10, 15, 16, 26, 100, 255, 256];
+
+    const klucz = document.getElementById("klucz");
+    const wyniki = document.getElementById("wyniki");
+
+    klucz.innerHTML = "";
+    wyniki.innerHTML = "";
+
+    przyklady.forEach(function(liczba) {
+        const wynik = naHex(liczba);
+
+        klucz.innerHTML +=
+            "<p>" + liczba + " = \"" + wynik + "\"</p>";
+
+        wyniki.innerHTML +=
+            "<p>" + (liczba.toString(16).toUpperCase() === wynik
+                ? "✓ " + liczba + " – poprawnie"
+                : "✗ " + liczba + " – błąd") + "</p>";
+    });
+});
+
 
     // POZIOM 2. Dopisz własne wiersze. Oczekiwany wynik policz najpierw ręcznie.
     // Przykład linii: { liczba: 16, bity: "10000", hex: "10" },
